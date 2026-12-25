@@ -66,15 +66,11 @@ Then open [http://localhost:8000](http://localhost:8000) in your browser.
 
 ---
 
-## Deployment & Contact Form Setup
+## Deployment & Contact Form
 
 The repository is deployed automatically on **Vercel** at [https://hanzel-guevarra-swe.vercel.app](https://hanzel-guevarra-swe.vercel.app).
 
-To enable direct AJAX delivery for the contact form via [Web3Forms](https://web3forms.com/):
-1. Create a form in Web3Forms using `https://hanzel-guevarra-swe.vercel.app` as the Website URL.
-2. Replace `YOUR_WEB3FORMS_ACCESS_KEY` on `#web3formsKey` in `index.html` with your generated access key.
-
-Until a key is configured (or if the mail service is unreachable), the form preserves the visitor's draft and falls back cleanly to a prefilled `mailto:` link.
+The contact form submits directly via [Web3Forms](https://web3forms.com/) AJAX delivery (configured on `#web3formsKey` in `index.html`) with built-in honeypot spam protection. If the mail service is ever unreachable, the form preserves the visitor's draft and falls back cleanly to a prefilled `mailto:` link.
 
 ---
 
