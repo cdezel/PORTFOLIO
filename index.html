@@ -4,213 +4,691 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hanzel Guevarra | Aspiring Software Engineer Portfolio</title>
+  <title>Hanzel Guevarra — Software Engineering Student &amp; Systems Builder</title>
   <meta name="description"
-    content="Portfolio of Hanzel Guevarra - Aspiring Software Engineer, BSIT student at PUP, specializing in Programming, Database Management, and Network Design.">
+    content="Portfolio of Hanzel Guevarra, BSIT student at Polytechnic University of the Philippines building web applications, PostgreSQL/PostGIS spatial databases, and Cisco network topologies. 2026 NASA Space Apps Global Nominee.">
   <meta name="author" content="Hanzel Guevarra">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem('color-scheme');
+      if (savedScheme === 'light' || savedScheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" content="#efd6ac" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#183a37" media="(prefers-color-scheme: dark)">
+
+  <!-- OpenGraph & Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hanzel Guevarra — Software Engineering Portfolio">
+  <meta property="og:description"
+    content="BSIT student at PUP and 2026 NASA Space Apps Global Nominee building web applications, spatial PostgreSQL/PostGIS systems, and enterprise networks.">
+  <meta property="og:image" content="assets/img/profile.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hanzel Guevarra — Software Engineering Portfolio">
+  <meta name="twitter:description"
+    content="BSIT student at PUP studying software engineering, database systems, and networking.">
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+  <!-- Non-blocking Google Fonts (Newsreader Display, IBM Plex Sans & IBM Plex Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500..700;1,6..72,400..500&display=swap"
+    rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Hanzel Guevarra",
+      "jobTitle": "BSIT Student & Software Engineer",
+      "email": "mailto:hanzelg.guevarra@gmail.com",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Polytechnic University of the Philippines"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Sta. Mesa, Manila",
+        "addressCountry": "PH"
+      },
+      "sameAs": [
+        "https://github.com/cdezel",
+        "https://linkedin.com/in/hanzel-guevarra-hggswe/"
+      ]
+    }
+  </script>
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- =============================================
-       HEADER & NAVIGATION BAR
-       =============================================== -->
+       HEADER & PRIMARY NAVIGATION
+       ============================================= -->
   <header class="header" id="header">
     <div class="nav-container">
       <a href="#hero" class="brand-logo" aria-label="Hanzel Guevarra Home">
-        <span class="logo-badge">HG</span>
-        <span class="logo-text">Hanzel<strong>Guevarra</strong></span>
+        <span class="logo-text">Hanzel <strong>Guevarra</strong></span>
       </a>
 
-      <!-- Mobile Navigation Hamburger Button -->
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-        <span class="hamburger-bar"></span>
-        <span class="hamburger-bar"></span>
-        <span class="hamburger-bar"></span>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation menu"
+        aria-expanded="false" aria-controls="navMenu">
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
       </button>
 
-      <!-- Navigation Links -->
-      <nav class="nav-menu" id="navMenu">
+      <nav class="nav-menu" id="navMenu" aria-label="Primary">
         <ul class="nav-list">
-          <li class="nav-item"><a href="#hero" class="nav-link active">About</a></li>
-          <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
-          <li class="nav-item"><a href="#education" class="nav-link">Education</a></li>
           <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
-          <li class="nav-item"><a href="#experience" class="nav-link">Volunteer</a></li>
-          <li class="nav-item"><a href="#organizations" class="nav-link">Organizations</a></li>
-          <li class="nav-item"><a href="#awards" class="nav-link">Awards</a></li>
+          <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
+          <li class="nav-item"><a href="#experience" class="nav-link">Experience</a></li>
           <li class="nav-item"><a href="#gallery" class="nav-link">Gallery</a></li>
           <li class="nav-item"><a href="#contact" class="nav-link nav-btn">Connect</a></li>
         </ul>
       </nav>
+
+      <button type="button" class="theme-toggle" id="themeToggle" title="Toggle color theme">
+        <span class="theme-option theme-option-dark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <span class="visually-hidden">Switch to dark theme</span>
+        </span>
+        <span class="theme-option theme-option-light">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <span class="visually-hidden">Switch to light theme</span>
+        </span>
+      </button>
     </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- ==============================================
-         HERO & PROFILE SECTION
-         ================================================== -->
-    <section class="section hero-section" id="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="status-pill">
-            <span class="status-dot"></span>
-            <span>Available for Internships &amp; Roles</span>
-          </div>
-          <h1 class="hero-title">
-            Hi, I'm <span class="highlight-text">Hanzel Guevarra</span>
-          </h1>
-          <h2 class="hero-subtitle">Aspiring Software Engineer</h2>
-          <p class="hero-description">
-            An aspiring student software engineer with strong foundations in programming, database management, and
-            networking, backed by a reliable team-oriented skill set gained from working with tech organizations and
-            student events.
-          </p>
+         HERO SECTION
+         ============================================== -->
+    <section class="section hero-section section-decorated" id="hero">
+      <!-- Topographic contour lines & PUP Sta. Mesa coordinates watermark -->
+      <svg class="hero-topo-graphic" viewBox="0 0 760 640" fill="none" aria-hidden="true" focusable="false">
+        <!-- Subtle coordinate crosshairs -->
+        <g stroke="currentColor" stroke-width="1" opacity="0.55">
+          <path d="M560 72v16M552 80h16" />
+          <path d="M680 482v16M672 490h16" />
+          <path d="M120 512v16M112 520h16" />
+        </g>
+        <!-- Elevation contour rings inspired by AniTala & SafetyNet spatial mapping -->
+        <g stroke="currentColor" stroke-width="1.15" stroke-linecap="round">
+          <path d="M320 -20 C 370 65, 455 95, 535 120 C 630 150, 710 135, 785 180" opacity="0.48" />
+          <path d="M260 -15 C 330 90, 425 135, 515 165 C 620 200, 705 190, 790 250" opacity="0.62" />
+          <path d="M205 10 C 295 125, 395 178, 495 215 C 605 255, 695 255, 795 335" opacity="0.78" />
+          <path d="M165 60 C 265 175, 365 228, 475 268 C 595 312, 680 330, 785 430" opacity="0.92" />
+          <path d="M150 135 C 250 238, 355 288, 468 332 C 585 378, 665 415, 760 535" opacity="0.78" />
+          <path d="M175 235 C 275 318, 372 365, 476 410 C 578 455, 645 505, 705 620" opacity="0.6" />
+          <path d="M245 340 C 335 405, 415 445, 500 492 C 575 535, 615 585, 640 660" opacity="0.45" />
+          <!-- Closed peak contour loop -->
+          <path d="M510 218 C 565 198, 635 225, 650 278 C 665 332, 612 378, 550 370 C 488 362, 455 305, 470 258 C 478 235, 492 224, 510 218 Z"
+            stroke-dasharray="4 5" opacity="0.68" />
+        </g>
+        <!-- Accent elevation point -->
+        <circle cx="560" cy="285" r="3.5" fill="var(--burnt-orange)" opacity="0.9" />
+        <circle cx="560" cy="285" r="9" stroke="var(--burnt-orange)" stroke-width="1" opacity="0.45" />
+      </svg>
 
-          <div class="hero-meta-list">
-            <div class="meta-item">
-              <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                <circle cx="12" cy="9" r="2.5" />
-              </svg>
-              <span>Sta. Mesa, Manila, PH</span>
+      <div class="container hero-shell">
+        <div class="hero-coord-bar" aria-hidden="true">
+          <span>14.598&deg; N &middot; 121.011&deg; E</span>
+          <span class="hero-coord-rule"></span>
+          <span>PUP STA. MESA &middot; MANILA</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-content">
+            <h1 class="hero-title">Hanzel Guevarra</h1>
+            <p class="hero-role">Aspiring Software Engineer</p>
+
+            <ul class="hero-meta-list">
+              <li class="meta-item">
+                <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  aria-hidden="true">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                  <circle cx="12" cy="9" r="2.5" />
+                </svg>
+                <span>Sta. Mesa, Manila, PH</span>
+              </li>
+              <li class="meta-item">
+                <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  aria-hidden="true">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                </svg>
+                <span>PUP Sta. Mesa &middot; BS Information Technology (2024&ndash;Present)</span>
+              </li>
+              <li class="meta-item">
+                <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  aria-hidden="true">
+                  <rect x="2" y="7" width="20" height="14" rx="2" />
+                  <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                </svg>
+                <span>Open to Part-time and Internships</span>
+              </li>
+            </ul>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">View Projects</a>
+              <a href="#contact" class="btn btn-secondary">Get In Touch</a>
             </div>
-            <div class="meta-item">
-              <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                <path d="M6 12v5c3 3 9 3 12 0v-5" />
-              </svg>
-              <span>Polytechnic University of the Philippines</span>
+
+            <div class="hero-proof-links" aria-label="Developer profiles">
+              <a href="https://github.com/cdezel" target="_blank" rel="noopener noreferrer" class="proof-link">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://linkedin.com/in/hanzel-guevarra-hggswe/" target="_blank" rel="noopener noreferrer"
+                class="proof-link">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+              <a href="mailto:hanzelg.guevarra@gmail.com" class="proof-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                <span>Email</span>
+              </a>
             </div>
           </div>
 
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">View Academic Projects</a>
-            <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+          <div class="hero-photo-container">
+            <div class="drafting-wrap hero-photo-stage">
+              <span class="drafting-tick drafting-tick-tl" aria-hidden="true"></span>
+              <span class="drafting-tick drafting-tick-tr" aria-hidden="true"></span>
+              <span class="drafting-tick drafting-tick-bl" aria-hidden="true"></span>
+              <span class="drafting-tick drafting-tick-br" aria-hidden="true"></span>
+              <div class="photo-frame hero-frame">
+                <img class="slot-image" src="assets/img/profile.webp" width="800" height="800"
+                  alt="Portrait of Hanzel Guevarra" fetchpriority="high">
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- HERO / PROFILE PHOTO -->
-        <div class="hero-photo-container">
-          <div class="photo-frame hero-frame" id="heroPhotoSlot">
-            <img class="slot-image"
-              src="PROFILE.jpg"
-              alt="Hanzel Guevarra - Aspiring Software Engineer"
-              data-caption="Hanzel Guevarra - Aspiring Software Engineer, BSIT student at PUP"
-              loading="lazy">
+        <!-- Editorial Highlights Strip anchoring the first viewport -->
+        <nav class="hero-highlights" aria-label="Portfolio highlights">
+          <a href="#skills" class="hero-highlight-item">
+            <span class="hero-highlight-label">Core Stack</span>
+            <span class="hero-highlight-value">JavaScript, C, PHP, MySQL &amp; PostgreSQL</span>
+          </a>
+          <a href="#experience" class="hero-highlight-item">
+            <span class="hero-highlight-label">Recognition</span>
+            <span class="hero-highlight-value">Global Nominee &middot; NASA Space Apps Challenge &rsquo;26</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- =============================================
+         TECHNICAL SKILLS
+         ============================================= -->
+    <section class="section section-tinted section-decorated" id="skills">
+      <!-- Subtle geometric network topology node-mesh motif -->
+      <svg class="section-motif section-motif-network" viewBox="0 0 540 320" fill="none" aria-hidden="true"
+        focusable="false">
+        <g stroke="currentColor" stroke-width="1">
+          <line x1="80" y1="68" x2="210" y2="112" opacity="0.5" />
+          <line x1="210" y1="112" x2="352" y2="62" opacity="0.6" />
+          <line x1="210" y1="112" x2="318" y2="196" opacity="0.55" />
+          <line x1="352" y1="62" x2="478" y2="128" opacity="0.55" />
+          <line x1="352" y1="62" x2="318" y2="196" stroke-dasharray="4 5" opacity="0.5" />
+          <line x1="318" y1="196" x2="478" y2="128" opacity="0.5" />
+          <line x1="318" y1="196" x2="442" y2="262" opacity="0.45" />
+          <line x1="478" y1="128" x2="442" y2="262" stroke-dasharray="3 4" opacity="0.45" />
+          <line x1="80" y1="68" x2="148" y2="218" stroke-dasharray="3 5" opacity="0.4" />
+          <line x1="148" y1="218" x2="318" y2="196" opacity="0.45" />
+        </g>
+        <!-- Nodes -->
+        <g stroke="currentColor" stroke-width="1.25">
+          <circle cx="80" cy="68" r="4" fill="var(--midnight-violet)" />
+          <circle cx="210" cy="112" r="5" fill="var(--midnight-violet)" />
+          <circle cx="352" cy="62" r="6" fill="var(--midnight-violet)" />
+          <circle cx="352" cy="62" r="13" opacity="0.35" />
+          <circle cx="318" cy="196" r="4.5" fill="var(--midnight-violet)" />
+          <circle cx="478" cy="128" r="4.5" fill="var(--midnight-violet)" />
+          <circle cx="442" cy="262" r="3.5" fill="var(--midnight-violet)" />
+          <circle cx="148" cy="218" r="3.5" fill="var(--midnight-violet)" />
+        </g>
+        <circle cx="352" cy="62" r="2.5" fill="var(--burnt-orange)" />
+      </svg>
+
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Technical Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <div class="skill-group-head">
+              <svg class="skill-head-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+              <h3 class="skill-group-title">Programming</h3>
+            </div>
+            <p class="skill-group-desc">Procedural foundations, object-oriented architecture, and client-side web
+              interactivity.</p>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <!-- Java coffee cup mark -->
+                <svg class="skill-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 8h1a4 4 0 0 1 0 8h-1" />
+                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z" />
+                  <path d="M6 2v3M10 2v3M14 2v3" />
+                </svg>
+                <span class="skill-name">Java</span>
+              </li>
+              <li class="skill-item">
+                <!-- C hexagon emblem -->
+                <svg class="skill-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 20.5 7 20.5 17 12 22 3.5 17 3.5 7" />
+                  <path d="M15 9.2a4.2 4.2 0 1 0 0 5.6" />
+                </svg>
+                <span class="skill-name">C Language</span>
+              </li>
+              <li class="skill-item">
+                <!-- JavaScript square JS emblem -->
+                <svg class="skill-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <path d="M10.5 10v5a2 2 0 0 1-2 2 1.8 1.8 0 0 1-1.6-.9" />
+                  <path d="M17 11.4c-.3-.8-1-1.4-2-1.4-1.2 0-2 .7-2 1.7 0 1 .7 1.4 2 1.8 1.3.4 2.1.8 2.1 1.9 0 1.1-.9 1.8-2.2 1.8-1.1 0-1.9-.5-2.3-1.3" />
+                </svg>
+                <span class="skill-name">JavaScript</span>
+              </li>
+              <li class="skill-item">
+                <!-- PHP oval emblem -->
+                <svg class="skill-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <ellipse cx="12" cy="12" rx="10" ry="6.5" />
+                  <path d="M5.5 14.5V9.5h2a1.4 1.4 0 0 1 0 2.8h-2" />
+                  <path d="M10.5 9.5v5M13.5 9.5v5M10.5 12h3" />
+                  <path d="M15.8 14.5V9.5h2a1.4 1.4 0 0 1 0 2.8h-2" />
+                </svg>
+                <span class="skill-name">PHP</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-head">
+              <svg class="skill-head-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+                <rect x="2" y="3" width="20" height="7" rx="2" />
+                <rect x="2" y="14" width="20" height="7" rx="2" />
+                <line x1="6" y1="6.5" x2="6.01" y2="6.5" />
+                <line x1="6" y1="17.5" x2="6.01" y2="17.5" />
+              </svg>
+              <h3 class="skill-group-title">Networking</h3>
+            </div>
+            <p class="skill-group-desc">Topology simulation, VLAN segmentation, routing protocols, and local network
+              setup.</p>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <!-- Cisco iconic bridge bars mark -->
+                <svg class="skill-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" aria-hidden="true">
+                  <line x1="3" y1="13" x2="3" y2="16" />
+                  <line x1="6" y1="9" x2="6" y2="16" />
+                  <line x1="9" y1="5" x2="9" y2="16" />
+                  <line x1="12" y1="9" x2="12" y2="16" />
+                  <line x1="15" y1="5" x2="15" y2="16" />
+                  <line x1="18" y1="9" x2="18" y2="16" />
+                  <line x1="21" y1="13" x2="21" y2="16" />
+                  <line x1="3" y1="19.5" x2="21" y2="19.5" />
+                </svg>
+                <span class="skill-name">Cisco Packet Tracer</span>
+              </li>
+              <li class="skill-item">
+                <!-- LAN topology nodes mark -->
+                <svg class="skill-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="3" width="6" height="5" rx="1" />
+                  <rect x="2.5" y="16" width="5" height="5" rx="1" />
+                  <rect x="9.5" y="16" width="5" height="5" rx="1" />
+                  <rect x="16.5" y="16" width="5" height="5" rx="1" />
+                  <path d="M12 8v4M5 16v-4h14v4M12 12v4" />
+                </svg>
+                <span class="skill-name">LAN Configuration</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-head">
+              <svg class="skill-head-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+              </svg>
+              <h3 class="skill-group-title">Database &amp; Analytics</h3>
+            </div>
+            <p class="skill-group-desc">Relational schema modeling, SQL querying, and statistical data analysis.</p>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <!-- MySQL relational database mark -->
+                <svg class="skill-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <ellipse cx="12" cy="5.5" rx="8" ry="3" />
+                  <path d="M4 5.5v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+                  <path d="M4 11.5v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+                </svg>
+                <span class="skill-name">MySQL</span>
+              </li>
+              <li class="skill-item">
+                <!-- PostgreSQL geometric elephant emblem -->
+                <svg class="skill-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16.5 5.5c2.2 0 4 1.8 4 4.3 0 2.7-1.4 5.2-3.2 5.7-.9.2-1.8-.3-1.8-1.4v3.4c0 1.4-1 2.5-2.3 2.5-1.2 0-2-.8-2-2.1v-2.4" />
+                  <path d="M16.5 5.5c-1.5-1.3-4.6-1.5-6.8-.4-2.8 1.3-4.2 4.3-3.4 7.4.5 2 1.8 3.3 3.2 3.3 1.1 0 1.7-.7 1.7-1.8" />
+                  <path d="M11.2 11.5c.3 1.8 1.2 4 3 4" />
+                  <circle cx="14.2" cy="9.2" r="0.8" fill="currentColor" stroke="none" />
+                </svg>
+                <span class="skill-name">PostgreSQL</span>
+              </li>
+              <li class="skill-item">
+                <!-- R Data Analysis ring + R mark -->
+                <svg class="skill-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <ellipse cx="10.5" cy="11" rx="8" ry="5.5" />
+                  <path d="M11 8.5v9M11 8.5h3.5a2.3 2.3 0 0 1 0 4.6H11M14.2 13.1 17 17.5" />
+                </svg>
+                <span class="skill-name">R Data Analysis</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================
-         ACADEMIC PROJECTS SECTION
-         ============================================== -->
+         PROJECTS (FEATURED + ACADEMIC)
+         ================================================= -->
     <section class="section" id="projects">
       <div class="container">
         <div class="section-header">
-          <p class="section-tag">Portfolio Showcase</p>
-          <h2 class="section-title">Academic Projects</h2>
-          <p class="section-subtitle">Key software, prototype, and networking systems engineered during academic
-            coursework.</p>
+          <h2 class="section-title">Projects</h2>
         </div>
 
-        <div class="projects-grid">
-          <!-- Project 1: Tippy -->
-          <article class="project-card">
-            <!-- PHOTO: TIPPY -->
-            <div class="photo-frame project-photo-slot">
-              <img class="slot-image"
-                src="TIPPY.png"
-                alt="Budgeting App Prototype Tippy UI Preview"
-                data-caption="Tippy - Food Budgeting &amp; Nutrition Management App UI Prototype (Figma)"
-                loading="lazy">
-            </div>
+        <!-- Sub-category: Featured Projects -->
+        <h3 class="projects-subhead">Featured Projects</h3>
+        <div class="projects-featured-wrap drafting-wrap">
+          <span class="drafting-tick drafting-tick-tl" aria-hidden="true"></span>
+          <span class="drafting-tick drafting-tick-tr" aria-hidden="true"></span>
+          <span class="drafting-tick drafting-tick-bl" aria-hidden="true"></span>
+          <span class="drafting-tick drafting-tick-br" aria-hidden="true"></span>
+          <article class="project-card project-card-featured">
+            <button type="button" class="photo-frame media-trigger project-photo-slot"
+              data-lightbox-src="assets/img/anitala.webp"
+              data-lightbox-alt="AniTala crop rotation planner landing page built for NASA Space Apps 2026"
+              data-lightbox-caption="AniTala — Bilingual Crop Rotation &amp; Climate-Resilience Planner (NASA Space Apps Challenge 2026, Team Moon Chanter)"
+              aria-label="Inspect full-size screenshot of AniTala">
+              <img class="slot-image" src="assets/img/anitala.webp" width="1568" height="812"
+                alt="AniTala crop rotation planner landing page built for NASA Space Apps 2026" loading="lazy"
+                decoding="async">
+              <span class="zoom-pill" aria-hidden="true">Inspect App</span>
+            </button>
             <div class="project-content">
               <div class="project-meta">
-                <span class="project-badge">Prototype</span>
+                <span class="project-badge">NASA Space Apps &middot; Team Moon Chanter</span>
                 <span class="project-year">2026</span>
               </div>
-              <h3 class="project-title">Budgeting App Prototype | Tippy</h3>
+              <h4 class="project-title">AniTala &mdash; Precision Crop Rotation Planner</h4>
               <ul class="project-bullets">
-                <li>Developed a standard, intuitive mobile app prototype using <strong>Figma</strong>.</li>
-                <li>Engineered as a tailored food budgeting system designed specifically for users with restricted
-                  budgets.</li>
-                <li>Integrated smart supplemental features including personalized <strong>Nutrition Management</strong>
-                  for balanced dietary planning.</li>
+                <li>Built a bilingual (<strong>English &amp; Filipino</strong>) decision-support web app in
+                  <strong>React 19</strong> and <strong>TypeScript</strong> for the 2026 NASA Space Apps Challenge
+                  (<em>Field Shift: Adapting Farms with NASA Data</em>).</li>
+                <li>Integrated live <strong>NASA POWER</strong> 10-year climatology, <strong>NASA GIBS</strong>
+                  satellite map layers, and <strong>ISRIC SoilGrids 2.0</strong> topsoil profiles across 4 Philippine
+                  pilot municipalities.</li>
+                <li>Engineered a deterministic 5-pillar agronomic scoring engine with 5 climate-shock stress-test
+                  scenarios and printable one-page farm advisory sheets.</li>
               </ul>
-              <div class="tech-tags">
-                <span class="tech-tag">Figma</span>
-                <span class="tech-tag">UI/UX Design</span>
-                <span class="tech-tag">Food Budgeting</span>
-                <span class="tech-tag">Nutrition Planning</span>
+              <details class="project-specs">
+                <summary class="project-specs-summary">Architecture &amp; Specs</summary>
+                <dl class="specs-list">
+                  <div>
+                    <dt>Engine</dt>
+                    <dd>Deterministic 5-pillar scorer with monoculture &amp; Solanaceae wilt constraints</dd>
+                  </div>
+                  <div>
+                    <dt>Telemetry</dt>
+                    <dd>NASA POWER (10-yr daily), NASA GIBS WMTS (MODIS/NDVI), ISRIC SoilGrids 2.0</dd>
+                  </div>
+                  <div>
+                    <dt>Coverage</dt>
+                    <dd>4 PH pilot municipalities (Mu&ntilde;oz, Ilagan, Pototan, Malaybalay) &middot; EN/FIL i18n</dd>
+                  </div>
+                </dl>
+              </details>
+              <div class="project-footer">
+                <div class="tech-tags">
+                  <span class="tech-tag">React 19</span>
+                  <span class="tech-tag">TypeScript</span>
+                  <span class="tech-tag">NASA POWER</span>
+                  <span class="tech-tag">NASA GIBS</span>
+                  <span class="tech-tag">SoilGrids 2.0</span>
+                </div>
+                <div class="project-links-group">
+                  <a href="https://anitala.vercel.app" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <span>Live Demo</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M7 17L17 7M7 7h10v10" />
+                    </svg>
+                  </a>
+                  <a href="https://github.com/knet-the-traveller/Moon-Chanter" target="_blank"
+                    rel="noopener noreferrer" class="project-link">
+                    <span>GitHub</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M7 17L17 7M7 7h10v10" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Sub-category: Academic Projects -->
+        <h3 class="projects-subhead">Academic Projects</h3>
+        <div class="projects-academic-grid">
+          <!-- Academic Project 1: SafetyNet -->
+          <article class="project-card">
+            <button type="button" class="photo-frame media-trigger project-photo-slot"
+              data-lightbox-src="assets/img/safetynet.webp"
+              data-lightbox-alt="SafetyNet barangay spatial map tracking households, hazard zones, and evacuation centers"
+              data-lightbox-caption="SafetyNet — Barangay Disaster Preparedness &amp; Evacuation Management Prototype (PostgreSQL, PostGIS &amp; Leaflet)"
+              aria-label="Inspect full-size screenshot of SafetyNet spatial map">
+              <img class="slot-image slot-image-app" src="assets/img/safetynet.webp" width="1568" height="812"
+                alt="SafetyNet barangay spatial map tracking households, hazard zones, and evacuation centers"
+                loading="lazy" decoding="async">
+              <span class="zoom-pill" aria-hidden="true">Inspect App</span>
+            </button>
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="project-badge">Spatial Web App</span>
+                <span class="project-year">2026</span>
+              </div>
+              <h4 class="project-title">SafetyNet &mdash; Barangay Disaster &amp; Evacuation System</h4>
+              <p class="project-summary">Barangay disaster-preparedness web app backed by a 12-table
+                <strong>PostgreSQL + PostGIS</strong> schema with least-privilege DB roles, spatial hazard queries, and
+                an interactive Leaflet map.</p>
+              <details class="project-specs">
+                <summary class="project-specs-summary">Architecture &amp; Specs</summary>
+                <dl class="specs-list">
+                  <div>
+                    <dt>Database</dt>
+                    <dd>12-table PostgreSQL + PostGIS schema with live shelter &amp; exposure views</dd>
+                  </div>
+                  <div>
+                    <dt>Spatial</dt>
+                    <dd>Fault buffer (<code>ST_DWithin</code>) &amp; flood contour (<code>ST_Intersects</code>)</dd>
+                  </div>
+                  <div>
+                    <dt>Security</dt>
+                    <dd>Least-privilege roles (<code>admin</code>, <code>responder</code>, <code>app</code>)</dd>
+                  </div>
+                </dl>
+              </details>
+              <div class="project-footer">
+                <div class="tech-tags">
+                  <span class="tech-tag">PostgreSQL</span>
+                  <span class="tech-tag">PostGIS</span>
+                  <span class="tech-tag">JavaScript</span>
+                  <span class="tech-tag">Leaflet</span>
+                </div>
+                <a href="https://github.com/cdezel/SafetyNet" target="_blank" rel="noopener noreferrer"
+                  class="project-link">
+                  <span>GitHub</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
               </div>
             </div>
           </article>
 
-          <!-- Project 2: LaMesa -->
+          <!-- Academic Project 2: Benenice -->
           <article class="project-card">
-            <!-- PHOTO: LAMESA -->
-            <div class="photo-frame project-photo-slot">
-              <img class="slot-image"
-                src="LAMESA.png"
-                alt="Restaurant Reservation System LaMesa Preview"
-                data-caption="LaMesa - Desktop Restaurant Reservation &amp; Table Management System (Java &amp; MySQL)"
-                loading="lazy">
-            </div>
+            <button type="button" class="photo-frame media-trigger project-photo-slot"
+              data-lightbox-src="assets/img/benenice.webp"
+              data-lightbox-alt="Benenice web-based food ordering and menu management platform homepage"
+              data-lightbox-caption="Benenice — Web-Based Food Ordering &amp; Menu Management System for a PUP Student Venture"
+              aria-label="Inspect full-size screenshot of Benenice">
+              <img class="slot-image slot-image-app" src="assets/img/benenice.webp" width="1566" height="810"
+                alt="Benenice web-based food ordering and menu management platform homepage" loading="lazy"
+                decoding="async">
+              <span class="zoom-pill" aria-hidden="true">Inspect App</span>
+            </button>
             <div class="project-content">
               <div class="project-meta">
-                <span class="project-badge">Reservation System</span>
+                <span class="project-badge">Web Application</span>
                 <span class="project-year">2026</span>
               </div>
-              <h3 class="project-title">Restaurant Reservation System | LaMesa</h3>
-              <ul class="project-bullets">
-                <li>Engineered a robust, Java-based <strong>Object-Oriented Programming (OOP)</strong> architecture.
-                </li>
-                <li>Fully integrated with a relational SQL database for live seating availability and reservation
-                  records.</li>
-                <li>Designed specifically for restaurant management workflows requiring seamless booking and customer
-                  tracking.</li>
-              </ul>
-              <div class="tech-tags">
-                <span class="tech-tag">Java</span>
-                <span class="tech-tag">OOP</span>
-                <span class="tech-tag">MySQL</span>
-                <span class="tech-tag">Database Integration</span>
+              <h4 class="project-title">Benenice &mdash; Food Ordering &amp; Menu Platform</h4>
+              <p class="project-summary">Web ordering and menu management platform for a PUP student venture featuring
+                guest cart browsing, role-based customer/admin auth, PUP Lagoon pickup or delivery scheduling, and live
+                order tracking.</p>
+              <details class="project-specs">
+                <summary class="project-specs-summary">Architecture &amp; Specs</summary>
+                <dl class="specs-list">
+                  <div>
+                    <dt>Access</dt>
+                    <dd>Shared login separating verified customer accounts &amp; admin dashboard</dd>
+                  </div>
+                  <div>
+                    <dt>Workflow</dt>
+                    <dd>Guest cart browsing &rarr; authenticated checkout &rarr; live status updates</dd>
+                  </div>
+                  <div>
+                    <dt>Ops Tools</dt>
+                    <dd>Menu availability toggles, PUP Lagoon pickup schedules &amp; order queue</dd>
+                  </div>
+                </dl>
+              </details>
+              <div class="project-footer">
+                <div class="tech-tags">
+                  <span class="tech-tag">Web App</span>
+                  <span class="tech-tag">Role-Based Auth</span>
+                  <span class="tech-tag">Order Tracking</span>
+                  <span class="tech-tag">Admin CMS</span>
+                </div>
+                <a href="https://github.com/cdezel/Benenice" target="_blank" rel="noopener noreferrer"
+                  class="project-link">
+                  <span>GitHub</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
               </div>
             </div>
           </article>
 
-          <!-- Project 3: Aetheria Hospitality Group -->
+          <!-- Academic Project 3: Aetheria Hospitality Group -->
           <article class="project-card">
-            <!-- PHOTO: AETHERIA -->
-            <div class="photo-frame project-photo-slot">
-              <img class="slot-image"
-                src="ENTERPRISENETWORK.png"
-                alt="Enterprise Network Infrastructure Topology"
-                data-caption="Aetheria Hospitality Group - Hierarchical Enterprise Network Architecture (Cisco Packet Tracer)"
-                loading="lazy">
-            </div>
+            <button type="button" class="photo-frame media-trigger project-photo-slot"
+              data-lightbox-src="assets/img/enterprisenetwork.webp"
+              data-lightbox-alt="Aetheria Hospitality Group hierarchical Cisco Packet Tracer network topology"
+              data-lightbox-caption="Aetheria Hospitality Group — Hierarchical Enterprise Network Architecture (Cisco Packet Tracer)"
+              aria-label="Inspect full-size topology diagram for Aetheria Hospitality Group">
+              <img class="slot-image slot-image-diagram" src="assets/img/enterprisenetwork.webp" width="997" height="634"
+                alt="Aetheria Hospitality Group hierarchical Cisco Packet Tracer network topology" loading="lazy"
+                decoding="async">
+              <span class="zoom-pill" aria-hidden="true">Zoom Diagram</span>
+            </button>
             <div class="project-content">
               <div class="project-meta">
-                <span class="project-badge">Network Design</span>
+                <span class="project-badge">Network Architecture</span>
                 <span class="project-year">2026</span>
               </div>
-              <h3 class="project-title">Enterprise Network Infrastructure | Aetheria Hospitality Group</h3>
-              <ul class="project-bullets">
-                <li>Designed and documented a scalable, secure, and robust hierarchical enterprise network topology.
-                </li>
-                <li>Simulated and validated routing protocols, VLANs, and security boundaries using <strong>Cisco Packet
-                    Tracer</strong>.</li>
-                <li>Built to support high-availability hospitality operations with enterprise-grade network
-                  segmentation.</li>
-              </ul>
-              <div class="tech-tags">
-                <span class="tech-tag">Cisco Packet Tracer</span>
-                <span class="tech-tag">Network Architecture</span>
-                <span class="tech-tag">VLAN &amp; Routing</span>
-                <span class="tech-tag">Enterprise Security</span>
+              <h4 class="project-title">Aetheria Hospitality Group &mdash; Enterprise Network</h4>
+              <p class="project-summary">Hierarchical <strong>Cisco Packet Tracer</strong> network architecture with
+                VLAN segmentation, routing, and redundancy for hospitality operations.</p>
+              <details class="project-specs">
+                <summary class="project-specs-summary">Architecture &amp; Specs</summary>
+                <dl class="specs-list">
+                  <div>
+                    <dt>Topology</dt>
+                    <dd>Hierarchical core, distribution &amp; access layers with redundant links</dd>
+                  </div>
+                  <div>
+                    <dt>Security</dt>
+                    <dd>Isolated VLANs for guest Wi-Fi, front-desk ops &amp; back-office servers</dd>
+                  </div>
+                  <div>
+                    <dt>Validation</dt>
+                    <dd>Inter-VLAN routing &amp; subnet allocation tested in Cisco Packet Tracer</dd>
+                  </div>
+                </dl>
+              </details>
+              <div class="project-footer">
+                <div class="tech-tags">
+                  <span class="tech-tag">Cisco Packet Tracer</span>
+                  <span class="tech-tag">VLANs &amp; Routing</span>
+                  <span class="tech-tag">Subnetting</span>
+                </div>
+                <button type="button" class="project-link project-link-btn"
+                  data-lightbox-src="assets/img/enterprisenetwork.webp"
+                  data-lightbox-alt="Aetheria Hospitality Group hierarchical Cisco Packet Tracer network topology"
+                  data-lightbox-caption="Aetheria Hospitality Group — Hierarchical Enterprise Network Architecture (Cisco Packet Tracer)">
+                  <span>View Topology</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                </button>
               </div>
             </div>
           </article>
@@ -218,579 +696,453 @@
       </div>
     </section>
 
-    <!-- ===========================================
-         EDUCATION SECTION
+    <!-- ==============================================
+         EXPERIENCE, EDUCATION & RECOGNITION
          ============================================== -->
-    <section class="section" id="education">
+    <section class="section section-tinted section-decorated" id="experience">
+      <!-- Orbital star-chart watermark nodding to NASA Space Apps Global Nominee -->
+      <svg class="section-motif section-motif-orbital" viewBox="0 0 560 440" fill="none" aria-hidden="true"
+        focusable="false">
+        <g stroke="currentColor" stroke-width="1">
+          <circle cx="385" cy="145" r="210" opacity="0.32" />
+          <circle cx="385" cy="145" r="142" stroke-dasharray="4 6" opacity="0.52" />
+          <ellipse cx="385" cy="145" rx="235" ry="92" transform="rotate(-22 385 145)" opacity="0.46" />
+          <ellipse cx="385" cy="145" rx="180" ry="64" transform="rotate(16 385 145)" stroke-dasharray="3 5"
+            opacity="0.38" />
+          <!-- Axis ticks -->
+          <path d="M385 -30v24M385 296v24M165 145h24" opacity="0.45" />
+        </g>
+        <!-- PUP-inspired faceted 5-point star with 5 concentric rings -->
+        <g aria-hidden="true">
+          <!-- Alternating bright & shaded facets matching the PUP star geometry -->
+          <g fill="currentColor">
+            <!-- Top point -->
+            <polygon points="385,145 385,99 374.67,130.79" opacity="0.92" />
+            <polygon points="385,145 385,99 395.33,130.79" opacity="0.48" />
+            <!-- Upper-right point -->
+            <polygon points="385,145 428.75,130.79 395.33,130.79" opacity="0.92" />
+            <polygon points="385,145 428.75,130.79 401.71,150.43" opacity="0.48" />
+            <!-- Lower-right point -->
+            <polygon points="385,145 412.04,182.21 401.71,150.43" opacity="0.92" />
+            <polygon points="385,145 412.04,182.21 385,162.57" opacity="0.48" />
+            <!-- Lower-left point -->
+            <polygon points="385,145 357.96,182.21 385,162.57" opacity="0.92" />
+            <polygon points="385,145 357.96,182.21 368.29,150.43" opacity="0.48" />
+            <!-- Upper-left point -->
+            <polygon points="385,145 341.25,130.79 368.29,150.43" opacity="0.92" />
+            <polygon points="385,145 341.25,130.79 374.67,130.79" opacity="0.48" />
+          </g>
+          <!-- Subtle facet outline & 5 concentric PUP rings (cut-out channel + crisp hairline) -->
+          <g fill="none" stroke="var(--midnight-violet)" stroke-width="2">
+            <circle cx="385" cy="145" r="8.8" />
+            <circle cx="385" cy="145" r="13.5" />
+            <circle cx="385" cy="145" r="18.2" />
+            <circle cx="385" cy="145" r="23" />
+            <circle cx="385" cy="145" r="28" />
+          </g>
+          <g fill="none" stroke="currentColor" stroke-width="0.95" opacity="0.88">
+            <circle cx="385" cy="145" r="8.8" />
+            <circle cx="385" cy="145" r="13.5" />
+            <circle cx="385" cy="145" r="18.2" />
+            <circle cx="385" cy="145" r="23" />
+            <circle cx="385" cy="145" r="28" />
+          </g>
+        </g>
+        <!-- Small secondary stars & orbital satellite point -->
+        <circle cx="248" cy="186" r="3" fill="var(--burnt-orange)" opacity="0.95" />
+        <circle cx="248" cy="186" r="8" stroke="var(--burnt-orange)" stroke-width="1" opacity="0.45" />
+        <circle cx="195" cy="82" r="2" fill="currentColor" opacity="0.65" />
+        <circle cx="492" cy="244" r="2" fill="currentColor" opacity="0.55" />
+      </svg>
+
       <div class="container">
         <div class="section-header">
-          <p class="section-tag">Academic Background</p>
-          <h2 class="section-title">Education</h2>
-          <p class="section-subtitle">Formal foundation in Information Technology and computer science principles.</p>
+          <h2 class="section-title">Experience, Education &amp; Recognition</h2>
         </div>
 
-        <div class="education-card">
-          <div class="education-info">
-            <div class="edu-badge">2024 &mdash; Present</div>
-            <h3 class="edu-institution">Polytechnic University of the Philippines</h3>
-            <h4 class="edu-degree">Bachelor of Science in Information Technology (BSIT)</h4>
-            <p class="edu-desc">
-              Currently pursuing a comprehensive undergraduate curriculum focused on software engineering, data
-              structures and algorithms, relational database systems, computer networking, and system architecture.
-            </p>
-            <div class="edu-highlights">
-              <div class="highlight-chip">
-                <span class="chip-label">Focus Area</span>
-                <span class="chip-val">Software Engineering &amp; Networks</span>
-              </div>
-              <div class="highlight-chip">
-                <span class="chip-label">Campus</span>
-                <span class="chip-val">Sta. Mesa, Manila</span>
-              </div>
-              <div class="highlight-chip">
-                <span class="chip-label">Status</span>
-                <span class="chip-val">Active Undergraduate Student</span>
-              </div>
+        <!-- Education -->
+        <article class="credential-card credential-card-edu">
+          <div class="credential-body">
+            <div class="credential-meta">
+              <span class="edu-badge">2024 &mdash; Present</span>
             </div>
+            <h3 class="credential-title">Polytechnic University of the Philippines</h3>
+            <p class="credential-subtitle">BS in Information Technology &middot; Sta. Mesa, Manila</p>
           </div>
-
-          <!-- PHOTO: EDUCATION / PUP SEAL -->
           <div class="photo-frame education-photo-slot">
-            <img class="slot-image education-logo-img"
-              src="EDUCATION.svg"
-              alt="Polytechnic University of the Philippines Official Seal"
-              data-caption="Polytechnic University of the Philippines (PUP Sta. Mesa) - BS in Information Technology"
-              loading="lazy">
+            <img class="education-logo-img" src="assets/img/education-pup.svg" width="320" height="320"
+              alt="Polytechnic University of the Philippines official seal" loading="lazy" decoding="async">
           </div>
-        </div>
-      </div>
-    </section>
+        </article>
 
-    <!-- =============================================
-         TECHNICAL SKILLS SECTION 
-         =========================================-->
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-tag">Competencies</p>
-          <h2 class="section-title">Technical Skills</h2>
-          <p class="section-subtitle">Core proficiencies spanning programming languages, networking infrastructure, and
-            database analytics.</p>
-        </div>
-
-        <div class="skills-grid">
-          <!-- Category 1: Programming -->
-          <div class="skill-category-card">
-            <div class="skill-card-header">
-              <div class="skill-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="16 18 22 12 16 6" />
-                  <polyline points="8 6 2 12 8 18" />
+        <!-- Flagship Recognition: NASA Space Apps Challenge 2026 -->
+        <article class="credential-card credential-card-featured">
+          <div class="credential-body">
+            <div class="credential-meta">
+              <span class="award-medal-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="8" r="6" />
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
                 </svg>
-              </div>
-              <h3 class="skill-group-title">Programming</h3>
+                <span>Global Nominee &middot; Top 10 / 133 Manila Teams</span>
+              </span>
             </div>
-            <p class="skill-group-desc">Core languages applied in systems programming, object-oriented software, and
-              interactive web interfaces.</p>
-            <div class="skill-items">
-              <div class="skill-pill">
-                <span class="skill-bullet"></span>
-                <span class="skill-name">C Language</span>
-                <span class="skill-level">Procedural &amp; Logic</span>
-              </div>
-              <div class="skill-pill">
-                <span class="skill-bullet"></span>
-                <span class="skill-name">Java</span>
-                <span class="skill-level">OOP &amp; Systems</span>
-              </div>
-              <div class="skill-pill">
-                <span class="skill-bullet"></span>
-                <span class="skill-name">JavaScript</span>
-                <span class="skill-level">Web &amp; Interactivity</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Category 2: Networking -->
-          <div class="skill-category-card">
-            <div class="skill-card-header">
-              <div class="skill-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
-                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
-                  <line x1="6" y1="6" x2="6.01" y2="6" />
-                  <line x1="6" y1="18" x2="6.01" y2="18" />
-                </svg>
-              </div>
-              <h3 class="skill-group-title">Networking</h3>
-            </div>
-            <p class="skill-group-desc">Network architecture, infrastructure simulation, routing topologies, and
-              localized hardware configuration.</p>
-            <div class="skill-items">
-              <div class="skill-pill">
-                <span class="skill-bullet"></span>
-                <span class="skill-name">Cisco Packet Tracer</span>
-                <span class="skill-level">Network Topology Simulation</span>
-              </div>
-              <div class="skill-pill">
-                <span class="skill-bullet"></span>
-                <span class="skill-name">Basic LAN Configuration</span>
-                <span class="skill-level">Subnetting &amp; Local Setup</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Category 3: Database and Analytics -->
-          <div class="skill-category-card">
-            <div class="skill-card-header">
-              <div class="skill-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <ellipse cx="12" cy="5" rx="9" ry="3" />
-                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
-                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
-                </svg>
-              </div>
-              <h3 class="skill-group-title">Database &amp; Analytics</h3>
-            </div>
-            <p class="skill-group-desc">Relational data models, structured queries, statistical computation, and
-              computational data exploration.</p>
-            <div class="skill-items">
-              <div class="skill-pill">
-                <span class="skill-bullet"></span>
-                <span class="skill-name">MySQL</span>
-                <span class="skill-level">Relational Database Queries</span>
-              </div>
-              <div class="skill-pill">
-                <span class="skill-bullet"></span>
-                <span class="skill-name">R Data Analysis</span>
-                <span class="skill-level">Statistical Computation</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==============================================
-         VOLUNTEER EXPERIENCE SECTION
-         ================================================ -->
-    <section class="section" id="experience">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-tag">Leadership &amp; Service</p>
-          <h2 class="section-title">Volunteer Experience</h2>
-          <p class="section-subtitle">Hands-on technical production, audio/visual setups, and event logistics support
-            for premier university hackathons and events.</p>
-        </div>
-
-        <div class="volunteer-grid">
-          <!-- Volunteer 1: PUP AFK 2026 -->
-          <article class="volunteer-card">
-            <div class="volunteer-header">
-              <div>
-                <span class="volunteer-role">Technicals Committee Member</span>
-                <h3 class="volunteer-event">PUP AFK 2026</h3>
-                <span class="volunteer-org">CCIS Student Council</span>
-              </div>
-              <span class="volunteer-year">2026</span>
-            </div>
-            <ul class="volunteer-bullets">
-              <li>Volunteered for a high-intensity 3-day student-hosted event organized by the CCIS Student Council.
-              </li>
-              <li>Executed on-site technical setup and real-time live operations, guaranteeing high-quality audio and
-                visual presentation throughout the program.</li>
-            </ul>
-
-            <!-- PHOTO: PUP AFK -->
-            <div class="photo-frame volunteer-photo-slot">
-              <img class="slot-image"
-                src="AFK.jpg"
-                alt="PUP AFK 2026 Technicals Committee Team on Stage"
-                data-caption="PUP AFK 2026 - CCIS Student Council Technicals Committee on Stage"
-                loading="lazy">
-            </div>
-          </article>
-
-          <!-- Volunteer 2: AWS Kiro and Quick -->
-          <article class="volunteer-card">
-            <div class="volunteer-header">
-              <div>
-                <span class="volunteer-role">Technicals Committee Member</span>
-                <h3 class="volunteer-event">AWS Kiro and Quick: Build Over Nights 2026</h3>
-                <span class="volunteer-org">AWS PUP</span>
-              </div>
-              <span class="volunteer-year">2026</span>
-            </div>
-            <ul class="volunteer-bullets">
-              <li>Volunteered for a major hackathon event hosted by AWS PUP as an active organizer and technical team
-                member.</li>
-              <li>Maintained smooth, resilient technical infrastructure and uninterrupted streaming setup for both the
-                overnight coding event and main ceremonies.</li>
-            </ul>
-
-            <!-- PHOTO: AWS HACKATHON -->
-            <div class="photo-frame volunteer-photo-slot">
-              <img class="slot-image"
-                src="AWSKIRO.JPG"
-                alt="AWS Kiro and Quick Build Over Nights 2026 Hackathon Attendees &amp; Ceremony"
-                data-caption="AWS Kiro and Quick: Build Over Nights 2026 - Hackathon Technical Infrastructure &amp; Live Operations"
-                loading="lazy">
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==============================================
-         STUDENT ORGANIZATIONS SECTION
-         =================================================-->
-    <section class="section" id="organizations">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-tag">Involvement</p>
-          <h2 class="section-title">Student Organizations</h2>
-          <p class="section-subtitle">Active memberships driving operations, peer learning, and tech community
-            engagement.</p>
-        </div>
-
-        <div class="orgs-grid">
-          <!-- Org 1: Cisco NetConnect PUP -->
-          <div class="org-card">
-            <div class="org-content">
-              <span class="org-timeline">2026 &mdash; Present</span>
-              <h3 class="org-name">Cisco NetConnect PUP</h3>
-              <p class="org-role">Operations &mdash; Technical Member</p>
-              <p class="org-desc">
-                Collaborating on university-wide networking initiatives, hands-on workshops, and community events
-                centered on modern telecommunications and internetworking technologies.
-              </p>
-            </div>
-          </div>
-
-          <!-- Org 2: Microsoft Campus Club PUP -->
-          <div class="org-card">
-            <div class="org-content">
-              <span class="org-timeline">2026 &mdash; Present</span>
-              <h3 class="org-name">Microsoft Campus Club PUP</h3>
-              <p class="org-role">Operations &mdash; Technical Member</p>
-              <p class="org-desc">
-                Supporting technical execution, logistical workflows, and student skill-building sessions featuring
-                software development and cloud technologies.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =============================================
-         AWARDS & HONORS SECTION
-         ============================================== -->
-    <section class="section" id="awards">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-tag">Recognition</p>
-          <h2 class="section-title">Awards &amp; Competitions</h2>
-          <p class="section-subtitle">Accolades won through system design thinking and technical innovation.</p>
-        </div>
-
-        <div class="award-showcase-card">
-          <div class="award-info">
-            <div class="award-medal-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="8" r="6" />
-                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
-              </svg>
-              <span>3rd Place Award</span>
-            </div>
-            <h3 class="award-title">MSC SolArch Showdown</h3>
-            <p class="award-subtitle">System Design Ideathon (2025)</p>
-            <p class="award-desc">
-              Awarded 3rd place in a highly competitive system architecture competition, ideating an innovative,
-              scalable, and resilient software infrastructure tailored to complex domain requirements.
+            <h3 class="credential-title">NASA Space Apps Challenge 2026</h3>
+            <p class="credential-subtitle">Galactic Problem Solver &middot; Team Moon Chanter (Manila, Philippines &middot;
+              Nov 14&ndash;15, 2026)</p>
+            <p class="credential-desc">
+              Selected among the top 10 of 133 teams in Manila to advance to the Global Judging phase for
+              <em>Field Shift: Adapting Farms with NASA Data</em> with <strong>AniTala</strong>, a precision
+              crop-rotation planner powered by NASA POWER, NASA GIBS, and SoilGrids 2.0.
             </p>
           </div>
+          <button type="button" class="photo-frame media-trigger cert-photo-slot"
+            data-lightbox-src="assets/img/nasa-spaceapps-cert.webp"
+            data-lightbox-alt="2026 NASA Space Apps Challenge Galactic Problem Solver certificate awarded to Hanzel Guevarra"
+            data-lightbox-caption="NASA Space Apps Challenge 2026 — Global Nominee (Top 10 of 133 Teams in Manila) &amp; Galactic Problem Solver Certificate"
+            aria-label="Inspect NASA Space Apps Challenge 2026 Galactic Problem Solver certificate">
+            <img class="slot-image slot-image-contain" src="assets/img/nasa-spaceapps-cert.webp" width="1056"
+              height="816"
+              alt="2026 NASA Space Apps Challenge Galactic Problem Solver certificate awarded to Hanzel Guevarra"
+              loading="lazy" decoding="async">
+            <span class="zoom-pill" aria-hidden="true">Inspect Certificate</span>
+          </button>
+        </article>
 
-          <!-- PHOTO: AWARD / MSC SOLARCH SHOWDOWN -->
-          <div class="photo-frame award-photo-slot">
-            <img class="slot-image"
-              src="SOLARCH.jpg"
-              alt="MSC SolArch Showdown 3rd Place Award"
-              data-caption="MSC SolArch Showdown - 3rd Place System Architecture Award (Microsoft Student Community PUP)"
-              loading="lazy">
+        <!-- Secondary Recognitions: MSC SolArch + Stage 0 -->
+        <div class="credentials-grid">
+          <!-- Award Highlight: MSC SolArch -->
+          <article class="credential-card">
+            <div class="credential-body">
+              <div class="credential-meta">
+                <span class="award-medal-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="8" r="6" />
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                  </svg>
+                  <span>3rd Place &middot; 2025</span>
+                </span>
+              </div>
+              <h3 class="credential-title">MSC SolArch Showdown</h3>
+              <p class="credential-subtitle">System Design Ideathon &middot; Team Samson (Microsoft Student Community
+                PUP)</p>
+              <p class="credential-desc">
+                Placed 3rd as part of Team Samson in a university-wide system architecture competition, designing a
+                scalable, fault-tolerant software architecture tailored to real-world operational constraints.
+              </p>
+            </div>
+            <button type="button" class="photo-frame media-trigger award-photo-slot"
+              data-lightbox-src="assets/img/solarch.webp"
+              data-lightbox-alt="MSC SolArch Showdown 3rd Place award graphic for Team Samson"
+              data-lightbox-caption="MSC SolArch Showdown (2025) — 3rd Place System Architecture Award, Team Samson (Microsoft Student Community PUP)"
+              aria-label="Inspect MSC SolArch Showdown 3rd Place award graphic">
+              <img class="slot-image slot-image-contain" src="assets/img/solarch.webp" width="900" height="900"
+                alt="MSC SolArch Showdown 3rd Place award graphic for Team Samson" loading="lazy" decoding="async">
+            </button>
+          </article>
+
+          <!-- Award Highlight: Stage 0 by Zero Vector Philippines -->
+          <article class="credential-card">
+            <div class="credential-body">
+              <div class="credential-meta">
+                <span class="award-medal-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="8" r="6" />
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                  </svg>
+                  <span>12th&ndash;15th Place &middot; Nov 2026</span>
+                </span>
+              </div>
+              <h3 class="credential-title">Stage 0 &mdash; Validation Competition</h3>
+              <p class="credential-subtitle">Zero Vector Philippines &middot; BGC, Taguig (Nov 7, 2026)</p>
+              <p class="credential-desc">
+                Competed in a 12-hour startup problem-validation sprint at Zone Offices BGC, identifying high-friction
+                real-world problems, running rapid desk research, and defending an evidence-backed venture case.
+              </p>
+            </div>
+            <button type="button" class="photo-frame media-trigger stage0-photo-slot"
+              data-lightbox-src="assets/img/stage0-cert.webp"
+              data-lightbox-alt="Stage 0 validation competition Certificate of Participation by Zero Vector Philippines awarded to Hanzel G. Guevarra"
+              data-lightbox-caption="Stage 0 by Zero Vector Philippines (Nov 7, 2026, BGC Taguig) — 12th–15th Place &amp; Certificate of Participation"
+              aria-label="Inspect Stage 0 by Zero Vector Philippines certificate">
+              <img class="slot-image slot-image-contain" src="assets/img/stage0-cert.webp" width="1567" height="1108"
+                alt="Stage 0 validation competition Certificate of Participation by Zero Vector Philippines awarded to Hanzel G. Guevarra"
+                loading="lazy" decoding="async">
+            </button>
+          </article>
+        </div>
+
+        <!-- Technical Operations & Volunteer Experience -->
+        <h3 class="subsection-heading">Volunteering</h3>
+        <div class="volunteer-grid">
+          <article class="volunteer-card">
+            <div class="volunteer-header">
+              <div>
+                <span class="volunteer-role">Programs Office &middot; AWS SBG PUP</span>
+                <h4 class="volunteer-event">Career Growth 2026: Unwrap the Future</h4>
+              </div>
+              <span class="volunteer-year">2026</span>
+            </div>
+            <p class="volunteer-summary">Supported live technical operations and stage production under the Programs
+              Office for AWS SBG PUP&rsquo;s annual tech career talks, partner booths, and org kick-off.</p>
+            <button type="button" class="photo-frame media-trigger volunteer-photo-slot"
+              data-lightbox-src="assets/img/career-growth-2026.webp"
+              data-lightbox-alt="Career Growth 2026 Unwrap the Future volunteer team from AWS Student Builder Group PUP"
+              data-lightbox-caption="Career Growth 2026: Unwrap the Future — Programs Office Technical Volunteer (AWS Student Builder Group PUP)"
+              aria-label="Inspect photo from Career Growth 2026: Unwrap the Future">
+              <img class="slot-image" src="assets/img/career-growth-2026.webp" width="1600" height="1067"
+                alt="Career Growth 2026 Unwrap the Future volunteer team from AWS Student Builder Group PUP"
+                loading="lazy" decoding="async">
+              <span class="zoom-pill" aria-hidden="true">Enlarge</span>
+            </button>
+          </article>
+
+          <article class="volunteer-card">
+            <div class="volunteer-header">
+              <div>
+                <span class="volunteer-role">Technicals Committee &middot; AWS PUP</span>
+                <h4 class="volunteer-event">AWS Kiro &amp; Quick: Build Over Nights</h4>
+              </div>
+              <span class="volunteer-year">2026</span>
+            </div>
+            <p class="volunteer-summary">Managed on-site technical infrastructure, audio routing, and live streaming
+              continuity across an overnight student hackathon and main ceremonies.</p>
+            <button type="button" class="photo-frame media-trigger volunteer-photo-slot"
+              data-lightbox-src="assets/img/awskiro.webp"
+              data-lightbox-alt="AWS Kiro and Quick Build Over Nights 2026 hackathon hall and ceremony"
+              data-lightbox-caption="AWS Kiro &amp; Quick: Build Over Nights 2026 — Hackathon Infrastructure &amp; Live Operations"
+              aria-label="Inspect photo from AWS Kiro and Quick Build Over Nights 2026">
+              <img class="slot-image" src="assets/img/awskiro.webp" width="1600" height="1067"
+                alt="AWS Kiro and Quick Build Over Nights 2026 hackathon hall and ceremony" loading="lazy"
+                decoding="async">
+              <span class="zoom-pill" aria-hidden="true">Enlarge</span>
+            </button>
+          </article>
+
+          <article class="volunteer-card">
+            <div class="volunteer-header">
+              <div>
+                <span class="volunteer-role">Technicals Committee &middot; CCIS Student Council</span>
+                <h4 class="volunteer-event">PUP AFK 2026</h4>
+              </div>
+              <span class="volunteer-year">2026</span>
+            </div>
+            <p class="volunteer-summary">Operated stage audio/visual hardware, pre-event technical checks, and
+              real-time cues across a 3-day college-wide technology event.</p>
+            <button type="button" class="photo-frame media-trigger volunteer-photo-slot"
+              data-lightbox-src="assets/img/afk.webp"
+              data-lightbox-alt="PUP AFK 2026 Technicals Committee team on stage"
+              data-lightbox-caption="PUP AFK 2026 — CCIS Student Council Technicals Committee Stage Production"
+              aria-label="Inspect photo from PUP AFK 2026">
+              <img class="slot-image" src="assets/img/afk.webp" width="1280" height="960"
+                alt="PUP AFK 2026 Technicals Committee team on stage" loading="lazy" decoding="async">
+              <span class="zoom-pill" aria-hidden="true">Enlarge</span>
+            </button>
+          </article>
+        </div>
+
+        <!-- Student Organizations (Compact 2x2 Strip) -->
+        <h3 class="subsection-heading">Student Organizations</h3>
+        <div class="orgs-strip">
+          <div class="org-row">
+            <div class="org-row-main">
+              <h4 class="org-name">Cisco NetConnect PUP</h4>
+              <p class="org-role">Programs Technicals</p>
+            </div>
+            <span class="org-timeline">2026 &mdash; Present</span>
+          </div>
+
+          <div class="org-row">
+            <div class="org-row-main">
+              <h4 class="org-name">Microsoft Campus Club PUP</h4>
+              <p class="org-role">Programs Technicals</p>
+            </div>
+            <span class="org-timeline">2026 &mdash; Present</span>
+          </div>
+
+          <div class="org-row">
+            <div class="org-row-main">
+              <h4 class="org-name">AWS Student Builder Group PUP</h4>
+              <p class="org-role">Programs Technicals</p>
+            </div>
+            <span class="org-timeline">2026 &mdash; Present</span>
+          </div>
+
+          <div class="org-row">
+            <div class="org-row-main">
+              <h4 class="org-name">Google Developer Groups PUP</h4>
+              <p class="org-role">Programs Technicals</p>
+            </div>
+            <span class="org-timeline">2026 &mdash; Present</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ================================================
-         ADDITIONAL SECTION: PHOTO GALLERY
-         ============================================== -->
-    <section class="section gallery-section" id="gallery">
+         PHOTO GALLERY (UNIQUE BEHIND-THE-SCENES MOMENTS)
+         ================================================ -->
+    <section class="section" id="gallery">
       <div class="container">
         <div class="section-header">
-          <p class="section-tag">Visual Highlights</p>
-          <h2 class="section-title">Photo Gallery</h2>
-          <p class="section-subtitle">A collection of moments from university projects, hackathons, team operations, and
-            tech events. Click any photo slot to view larger.</p>
+          <h2 class="section-title">Behind the Scenes</h2>
         </div>
 
-        <!-- Basic Vanilla JS Gallery Filter -->
-        <div class="gallery-filters" id="galleryFilters">
-          <button class="filter-btn active" data-filter="all">All Photos</button>
-          <button class="filter-btn" data-filter="events">Events &amp; Hackathons</button>
-          <button class="filter-btn" data-filter="projects">Projects &amp; Work</button>
-          <button class="filter-btn" data-filter="campus">Campus &amp; Team</button>
-        </div>
-
-        <!-- Gallery Grid -->
         <div class="gallery-grid" id="galleryGrid">
-
-          <!-- Gallery Item 1 -->
-          <div class="gallery-item" data-category="events">
-            <div class="photo-frame gallery-frame">
-              <img class="slot-image gallery-img"
-                src="AWSKIRO.JPG"
-                alt="AWS Hackathon Overnight Setup and Attendees"
-                data-caption="AWS Kiro and Quick: Build Over Nights 2026 - Hackathon Infrastructure &amp; Ceremonies"
-                loading="lazy">
-              <div class="gallery-overlay">
-                <span class="gallery-category-badge">Events</span>
-                <p class="gallery-item-title">AWS Build Over Nights</p>
-                <span class="gallery-hint">Click to enlarge</span>
-              </div>
-            </div>
+          <div class="gallery-item">
+            <button type="button" class="photo-frame media-trigger gallery-frame"
+              data-lightbox-src="assets/img/photogal6.webp"
+              data-lightbox-alt="Career Growth 2026 Unwrap the Future community group photo by AWS Student Builder Group PUP"
+              data-lightbox-caption="Career Growth 2026: Unwrap the Future — AWS Student Builder Group PUP Community Photo"
+              aria-label="Open photo: Career Growth 2026 Community">
+              <img class="slot-image" src="assets/img/photogal6.webp" width="1600" height="1067"
+                alt="Career Growth 2026 Unwrap the Future community group photo by AWS Student Builder Group PUP"
+                loading="lazy" decoding="async">
+              <span class="gallery-caption-bar">
+                <span class="gallery-item-title">Career Growth 2026 Community</span>
+              </span>
+            </button>
           </div>
 
-          <!-- Gallery Item 2 -->
-          <div class="gallery-item" data-category="events">
-            <div class="photo-frame gallery-frame">
-              <img class="slot-image gallery-img"
-                src="AFK.jpg"
-                alt="PUP AFK 2026 Technicals Committee Stage Production"
-                data-caption="PUP AFK 2026 - 3-Day Technical Operations &amp; Stage Production"
-                loading="lazy">
-              <div class="gallery-overlay">
-                <span class="gallery-category-badge">Events</span>
-                <p class="gallery-item-title">PUP AFK Technical Operations</p>
-                <span class="gallery-hint">Click to enlarge</span>
-              </div>
-            </div>
+          <div class="gallery-item">
+            <button type="button" class="photo-frame media-trigger gallery-frame"
+              data-lightbox-src="assets/img/photogal2.webp"
+              data-lightbox-alt="Overnight hackathon development room sprint during AWS Build Over Nights"
+              data-lightbox-caption="AWS Build Over Nights Hackathon — 11 Hours Remaining Overnight Coding Sprint"
+              aria-label="Open photo: Overnight Hackathon Sprint">
+              <img class="slot-image" src="assets/img/photogal2.webp" width="1600" height="1067"
+                alt="Overnight hackathon development room sprint during AWS Build Over Nights" loading="lazy"
+                decoding="async">
+              <span class="gallery-caption-bar">
+                <span class="gallery-item-title">Overnight Hackathon Sprint</span>
+              </span>
+            </button>
           </div>
 
-          <!-- Gallery Item 3 -->
-          <div class="gallery-item" data-category="projects">
-            <div class="photo-frame gallery-frame">
-              <img class="slot-image gallery-img"
-                src="TIPPY.png"
-                alt="Tippy App UI Wireframes &amp; Flow"
-                data-caption="Tippy - UI Wireframing, Nutrition Tracker Flow, and Budgeting Interface (Figma)"
-                loading="lazy">
-              <div class="gallery-overlay">
-                <span class="gallery-category-badge">Projects</span>
-                <p class="gallery-item-title">Tippy Wireframes &amp; Flow</p>
-                <span class="gallery-hint">Click to enlarge</span>
-              </div>
-            </div>
+          <div class="gallery-item">
+            <button type="button" class="photo-frame media-trigger gallery-frame"
+              data-lightbox-src="assets/img/photogal4.webp"
+              data-lightbox-alt="Live event AV control booth and audio mixing console"
+              data-lightbox-caption="Live Event AV Control Booth — Audio Console, Broadcast Hardware &amp; Production Management"
+              aria-label="Open photo: Stage and AV Production Booth">
+              <img class="slot-image" src="assets/img/photogal4.webp" width="1600" height="1067"
+                alt="Live event AV control booth and audio mixing console" loading="lazy" decoding="async">
+              <span class="gallery-caption-bar">
+                <span class="gallery-item-title">Stage &amp; AV Control Booth</span>
+              </span>
+            </button>
           </div>
 
-          <!-- Gallery Item 4 -->
-          <div class="gallery-item" data-category="projects">
-            <div class="photo-frame gallery-frame">
-              <img class="slot-image gallery-img"
-                src="ENTERPRISENETWORK.png"
-                alt="Cisco Packet Tracer Architecture Topology"
-                data-caption="Aetheria Hospitality Group - Packet Tracer Hierarchical Enterprise Network Architecture"
-                loading="lazy">
-              <div class="gallery-overlay">
-                <span class="gallery-category-badge">Projects</span>
-                <p class="gallery-item-title">Enterprise Network Architecture</p>
-                <span class="gallery-hint">Click to enlarge</span>
-              </div>
-            </div>
+          <div class="gallery-item">
+            <button type="button" class="photo-frame media-trigger gallery-frame"
+              data-lightbox-src="assets/img/photogal1.webp"
+              data-lightbox-alt="Technical operations team workstation setup at university event"
+              data-lightbox-caption="Technical Operations Team — Event Workstation Setup &amp; Real-time Operations"
+              aria-label="Open photo: Technical Operations Team">
+              <img class="slot-image" src="assets/img/photogal1.webp" width="1280" height="960"
+                alt="Technical operations team workstation setup at university event" loading="lazy" decoding="async">
+              <span class="gallery-caption-bar">
+                <span class="gallery-item-title">Technical Operations Team</span>
+              </span>
+            </button>
           </div>
 
-          <!-- Gallery Item 5 -->
-          <div class="gallery-item" data-category="projects">
-            <div class="photo-frame gallery-frame">
-              <img class="slot-image gallery-img"
-                src="LAMESA.png"
-                alt="LaMesa Restaurant Reservation System UI"
-                data-caption="LaMesa - Desktop Restaurant Reservation &amp; Table Availability Management System (Java &amp; MySQL)"
-                loading="lazy">
-              <div class="gallery-overlay">
-                <span class="gallery-category-badge">Projects</span>
-                <p class="gallery-item-title">LaMesa Reservation System</p>
-                <span class="gallery-hint">Click to enlarge</span>
-              </div>
-            </div>
+          <div class="gallery-item">
+            <button type="button" class="photo-frame media-trigger gallery-frame"
+              data-lightbox-src="assets/img/photogal5.webp"
+              data-lightbox-alt="BON Build Over Nights operations committee group photo"
+              data-lightbox-caption="BON: Operations Committee — Build Over Nights: Kiro x Quick Hackathon"
+              aria-label="Open photo: BON: Operations Committee">
+              <img class="slot-image" src="assets/img/photogal5.webp" width="1600" height="1067"
+                alt="BON Build Over Nights operations committee group photo" loading="lazy"
+                decoding="async">
+              <span class="gallery-caption-bar">
+                <span class="gallery-item-title">BON: Operations Committee</span>
+              </span>
+            </button>
           </div>
 
-          <!-- Gallery Item 6 -->
-          <div class="gallery-item" data-category="projects">
-            <div class="photo-frame gallery-frame">
-              <img class="slot-image gallery-img"
-                src="SOLARCH.jpg"
-                alt="MSC SolArch Showdown 3rd Place Award"
-                data-caption="MSC SolArch Showdown - 3rd Place System Architecture Award (Microsoft Student Community PUP)"
-                loading="lazy">
-              <div class="gallery-overlay">
-                <span class="gallery-category-badge">Projects</span>
-                <p class="gallery-item-title">MSC SolArch 3rd Place Award</p>
-                <span class="gallery-hint">Click to enlarge</span>
-              </div>
-            </div>
+          <div class="gallery-item">
+            <button type="button" class="photo-frame media-trigger gallery-frame"
+              data-lightbox-src="assets/img/photogal3.webp"
+              data-lightbox-alt="Student tech community group photo at university workshop"
+              data-lightbox-caption="Tech Workshop &amp; Student Community — Polytechnic University of the Philippines"
+              aria-label="Open student tech community group photo">
+              <img class="slot-image" src="assets/img/photogal3.webp" width="1280" height="960"
+                alt="Student tech community group photo at university workshop" loading="lazy" decoding="async">
+            </button>
           </div>
-
-          <!-- Gallery Item 7 -->
-          <div class="gallery-item" data-category="campus">
-            <div class="photo-frame gallery-frame">
-              <img class="slot-image gallery-img"
-                src="PHOTOGAL1.jpg"
-                alt="Event Workstation and Technicals Operations Team"
-                data-caption="Technical Operations Team - Event Workstation Setup &amp; Real-time Operations"
-                loading="lazy">
-              <div class="gallery-overlay">
-                <span class="gallery-category-badge">Campus</span>
-                <p class="gallery-item-title">Technical Operations Team</p>
-                <span class="gallery-hint">Click to enlarge</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Gallery Item 8-->
-          <div class="gallery-item" data-category="events">
-            <div class="photo-frame gallery-frame">
-              <img class="slot-image gallery-img"
-                src="PHOTOGAL2.jpg"
-                alt="Overnight Hackathon Development Room Sprint"
-                data-caption="AWS Build Over Nights Hackathon - 11 Hours Remaining Overnight Coding &amp; Development Room"
-                loading="lazy">
-              <div class="gallery-overlay">
-                <span class="gallery-category-badge">Events</span>
-                <p class="gallery-item-title">Overnight Hackathon Sprint</p>
-                <span class="gallery-hint">Click to enlarge</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Gallery Item 9 -->
-          <div class="gallery-item" data-category="campus">
-            <div class="photo-frame gallery-frame">
-              <img class="slot-image gallery-img"
-                src="PHOTOGAL3.jpg"
-                alt="PUP CCIS Tech Community and Student Meetup"
-                data-caption="Polytechnic University of the Philippines CCIS - Tech Workshop &amp; Peer Learning Community"
-                loading="lazy">
-              <div class="gallery-overlay">
-                <span class="gallery-category-badge">Campus</span>
-                <p class="gallery-item-title">CCIS Peer Community</p>
-                <span class="gallery-hint">Click to enlarge</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Gallery Item 10 -->
-          <div class="gallery-item" data-category="events">
-            <div class="photo-frame gallery-frame">
-              <img class="slot-image gallery-img"
-                src="PHOTOGAL4.JPG"
-                alt="Live Event AV Control Booth and Audio Setup"
-                data-caption="Live Event AV Control Booth - Audio Console, Broadcast Hardware &amp; Production Management"
-                loading="lazy">
-              <div class="gallery-overlay">
-                <span class="gallery-category-badge">Events</span>
-                <p class="gallery-item-title">Stage &amp; AV Production Booth</p>
-                <span class="gallery-hint">Click to enlarge</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Gallery Item 11 (Extra: PHOTOGAL5) -->
-          <div class="gallery-item" data-category="events">
-            <div class="photo-frame gallery-frame">
-              <img class="slot-image gallery-img"
-                src="PHOTOGAL5.JPG"
-                alt="BON Hackathon Organizers and Participants"
-                data-caption="BON Build Over Nights: Kiro x Quick Hackathon - Group Photo with Organizers and Hackers"
-                loading="lazy">
-              <div class="gallery-overlay">
-                <span class="gallery-category-badge">Events</span>
-                <p class="gallery-item-title">BON Hackathon Participants</p>
-                <span class="gallery-hint">Click to enlarge</span>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
 
     <!-- ==============================================
-         CONNECT WITH ME SECTION 
+         CONNECT SECTION
          ============================================== -->
     <section class="section contact-section" id="contact">
       <div class="container">
         <div class="section-header">
-          <p class="section-tag">Reach Out</p>
           <h2 class="section-title">Connect With Me</h2>
-          <p class="section-subtitle">Interested in working together or discussing software opportunities? Feel free to
-            reach out via any channel below.</p>
+          <p class="section-subtitle">Open to software engineering internships, project collaborations, and campus
+            technical partnerships.</p>
         </div>
 
         <div class="contact-grid">
-          <!-- left col: Contact Cards and Socials -->
           <div class="contact-cards-wrap">
-
-            <!-- Email Card with Copy -->
+            <!-- Email Card -->
             <div class="contact-item-card">
-              <div class="contact-icon-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <div class="contact-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                   <polyline points="22,6 12,13 2,6" />
                 </svg>
               </div>
               <div class="contact-info">
-                <span class="contact-label">Email Address</span>
+                <span class="contact-label">Email</span>
                 <a href="mailto:hanzelg.guevarra@gmail.com" class="contact-link"
                   id="emailText">hanzelg.guevarra@gmail.com</a>
               </div>
-              <button class="copy-btn" data-copy="hanzelg.guevarra@gmail.com" aria-label="Copy Email Address">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <button type="button" class="copy-btn" data-copy="hanzelg.guevarra@gmail.com"
+                data-copy-label="Email address" aria-label="Copy email address">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                 </svg>
-                <span class="copy-tooltip">Copy</span>
+                <span class="copy-label">Copy</span>
               </button>
             </div>
 
-            <!-- Phone Card with Copy-->
+            <!-- Phone Card -->
             <div class="contact-item-card">
-              <div class="contact-icon-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <div class="contact-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <path
                     d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                 </svg>
               </div>
               <div class="contact-info">
-                <span class="contact-label">Mobile Phone</span>
-                <a href="tel:09618159325" class="contact-link" id="phoneText">09618159325</a>
+                <span class="contact-label">Mobile (Philippines)</span>
+                <a href="tel:+639618159325" class="contact-link" id="phoneText">+63 961 815 9325</a>
               </div>
-              <button class="copy-btn" data-copy="09618159325" aria-label="Copy Phone Number">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <button type="button" class="copy-btn" data-copy="+63 961 815 9325" data-copy-label="Phone number"
+                aria-label="Copy phone number">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                 </svg>
-                <span class="copy-tooltip">Copy</span>
+                <span class="copy-label">Copy</span>
               </button>
             </div>
 
-            <!-- Social Links Grid -->
+            <p class="visually-hidden" id="copyAnnouncement" aria-live="polite"></p>
+
+            <!-- Social Links -->
             <div class="social-links-grid">
-              <!-- LinkedIn -->
               <a href="https://linkedin.com/in/hanzel-guevarra-hggswe/" target="_blank" rel="noopener noreferrer"
                 class="social-btn">
-                <div class="social-btn-icon">
+                <div class="social-btn-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor">
                     <path
                       d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
@@ -802,9 +1154,8 @@
                 </div>
               </a>
 
-              <!-- GitHub -->
               <a href="https://github.com/cdezel" target="_blank" rel="noopener noreferrer" class="social-btn">
-                <div class="social-btn-icon">
+                <div class="social-btn-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor">
                     <path
                       d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
@@ -816,9 +1167,8 @@
                 </div>
               </a>
 
-              <!-- Facebook -->
               <a href="https://facebook.com/han.gue1225/" target="_blank" rel="noopener noreferrer" class="social-btn">
-                <div class="social-btn-icon">
+                <div class="social-btn-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor">
                     <path
                       d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95C18.05 21.45 22 17.2 22 12z" />
@@ -829,65 +1179,67 @@
                   <span class="social-handle">han.gue1225</span>
                 </div>
               </a>
-
-              <!-- Location Info -->
-              <div class="social-btn static-info">
-                <div class="social-btn-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                </div>
-                <div class="social-btn-info">
-                  <span class="social-name">Location</span>
-                  <span class="social-handle">Sta. Mesa, Manila, PH</span>
-                </div>
-              </div>
             </div>
+
+            <p class="contact-location-note">Based in Sta. Mesa, Manila, Philippines &middot; Available for remote and
+              Metro Manila roles.</p>
           </div>
 
-          <!-- Interactive Quick Message Form -->
+          <!-- Contact Form (Web3Forms-ready with safe mailto fallback) -->
           <div class="contact-form-container">
-            <h3 class="form-title">Send a Quick Message</h3>
-            <p class="form-desc">Leave a note, project inquiry, or invitation to connect.</p>
+            <h3 class="form-title" id="contactFormTitle">Send a Message</h3>
+            <p class="form-desc">Share an internship opportunity, project inquiry, or note directly.</p>
 
-            <form id="contactForm" class="contact-form" novalidate>
+            <form id="contactForm" class="contact-form" action="https://api.web3forms.com/submit" method="POST"
+              aria-labelledby="contactFormTitle" novalidate>
+              <!-- Web3Forms static endpoint config (replace placeholder with your free key from web3forms.com) -->
+              <input type="hidden" name="access_key" id="web3formsKey" value="YOUR_WEB3FORMS_ACCESS_KEY">
+              <input type="hidden" name="from_name" value="Hanzel Guevarra Portfolio">
+              <!-- Honeypot spam trap hidden from assistive tech -->
+              <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" aria-hidden="true"
+                autocomplete="off">
+
               <div class="form-group">
-                <label for="userName">Your Name</label>
-                <input type="text" id="userName" name="name" placeholder="Juan Dela Cruz" required>
-                <span class="form-error" id="nameError"></span>
+                <label for="userName">Your Name <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="text" id="userName" name="name" autocomplete="name" enterkeyhint="next"
+                  placeholder="e.g., Alex Santos" aria-describedby="nameError" required>
+                <span class="form-error" id="nameError" role="status"></span>
               </div>
 
               <div class="form-group">
-                <label for="userEmail">Your Email</label>
-                <input type="email" id="userEmail" name="email" placeholder="juan@example.com" required>
-                <span class="form-error" id="emailError"></span>
+                <label for="userEmail">Your Email <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="email" id="userEmail" name="email" autocomplete="email" autocorrect="off"
+                  autocapitalize="none" spellcheck="false" enterkeyhint="next" placeholder="e.g., alex@company.com"
+                  aria-describedby="emailError" required>
+                <span class="form-error" id="emailError" role="status"></span>
               </div>
 
               <div class="form-group">
-                <label for="userSubject">Subject</label>
-                <input type="text" id="userSubject" name="subject" placeholder="Internship Opportunity / Inquiry"
-                  required>
-                <span class="form-error" id="subjectError"></span>
+                <label for="userSubject">Subject <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="text" id="userSubject" name="subject" enterkeyhint="next"
+                  placeholder="Internship Inquiry / Project Collaboration" aria-describedby="subjectError" required>
+                <span class="form-error" id="subjectError" role="status"></span>
               </div>
 
               <div class="form-group">
-                <label for="userMessage">Message</label>
-                <textarea id="userMessage" name="message" rows="4"
-                  placeholder="Hello Hanzel, I reviewed your portfolio and would like to connect..."
-                  required></textarea>
-                <span class="form-error" id="messageError"></span>
+                <label for="userMessage">Message <span class="required-mark" aria-hidden="true">*</span></label>
+                <textarea id="userMessage" name="message" rows="4" minlength="10"
+                  placeholder="Hi Hanzel, I reviewed your portfolio and would like to discuss..."
+                  aria-describedby="messageHint messageError" required></textarea>
+                <span class="form-hint" id="messageHint">At least 10 characters.</span>
+                <span class="form-error" id="messageError" role="status"></span>
               </div>
 
               <button type="submit" class="btn btn-primary submit-btn" id="submitBtn">
-                <span>Send Message</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <span id="submitBtnText">Send Message</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  aria-hidden="true">
                   <line x1="22" y1="2" x2="11" y2="13" />
                   <polygon points="22 2 15 22 11 13 2 9 22 2" />
                 </svg>
               </button>
 
-              <div class="form-status" id="formStatus" role="alert" aria-live="polite"></div>
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
             </form>
           </div>
         </div>
@@ -896,29 +1248,90 @@
   </main>
 
   <!-- ===============================================
-       LIGHTBOX MODAL FOR GALLERY & PHOTO SLOTS
-       ============================================== -->
-  <div class="lightbox-modal" id="lightboxModal" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
-    <div class="lightbox-content">
-      <button class="lightbox-close" id="lightboxClose" aria-label="Close Lightbox">&times;</button>
-      <div class="lightbox-media-container">
-        <img src="" alt="" id="lightboxImg" class="lightbox-img">
+       NATIVE LIGHTBOX DIALOG
+       =============================================== -->
+  <dialog class="lightbox-dialog" id="lightboxDialog" closedby="any" aria-labelledby="lightboxCaption">
+    <div class="lightbox-shell">
+      <div class="lightbox-toolbar">
+        <span class="lightbox-counter" id="lightboxCounter"></span>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-nav-btn" id="lightboxPrev" aria-label="Previous image">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <button type="button" class="lightbox-nav-btn" id="lightboxNext" aria-label="Next image">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+          <form method="dialog" class="lightbox-close-form">
+            <button type="submit" class="lightbox-close" id="lightboxClose" aria-label="Close image viewer" autofocus>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </form>
+        </div>
       </div>
-      <p class="lightbox-caption" id="lightboxCaption"></p>
+
+      <div class="lightbox-media-container" id="lightboxMedia"></div>
+      <h1 class="lightbox-caption" id="lightboxCaption"></h1>
     </div>
-  </div>
+  </dialog>
 
   <!-- ==============================================
-       FOOTER
+       EDITORIAL FOOTER & COLOPHON
        ============================================== -->
   <footer class="footer">
-    <div class="container footer-content">
-      <p class="footer-copy">
-        &copy; <span id="currentYear"></span> <strong>Hanzel Guevarra</strong>.
-      </p>
-      <div class="footer-links">
-        <a href="#hero">Back to Top &uarr;</a>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-block">
+          <!-- Minimalist circular editorial colophon stamp -->
+          <svg class="footer-stamp" viewBox="0 0 110 110" fill="none" aria-hidden="true" focusable="false">
+            <defs>
+              <path id="colophonRing" d="M 55, 55 m -39, 0 a 39,39 0 1,1 78,0 a 39,39 0 1,1 -78,0" />
+            </defs>
+            <circle cx="55" cy="55" r="51" stroke="currentColor" stroke-width="1" opacity="0.35" />
+            <circle cx="55" cy="55" r="26" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2.5 3.5"
+              opacity="0.45" />
+            <text fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="7.4" font-weight="500"
+              letter-spacing="2.4" opacity="0.88">
+              <textPath href="#colophonRing" startOffset="0%">HANZEL GUEVARRA &middot; MANILA &middot; 2026 &middot;</textPath>
+            </text>
+            <!-- Central 4-point compass star -->
+            <path d="M55 41 L58.2 51.8 L69 55 L58.2 58.2 L55 69 L51.8 58.2 L41 55 L51.8 51.8 Z"
+              fill="var(--burnt-orange)" />
+          </svg>
+          <div class="footer-signoff">
+            <p class="footer-headline">Let&rsquo;s build something reliable.</p>
+            <p class="footer-exploring">Currently exploring &mdash; PostgreSQL &amp; PostGIS &middot; Web Systems
+              &middot; Cloud Architecture</p>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Connect</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          &copy; <span id="currentYear">2026</span> <strong>Hanzel Guevarra</strong> &middot; Sta. Mesa, Manila, PH
+        </p>
+        <div class="footer-links">
+          <a href="https://github.com/cdezel" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/hanzel-guevarra-hggswe/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:hanzelg.guevarra@gmail.com">Email</a>
+          <a href="#hero">Back to Top &uarr;</a>
+        </div>
       </div>
     </div>
   </footer>
